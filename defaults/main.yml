@@ -2,10 +2,11 @@
 PLAYBOOK_PRIVATE_ROLE_ASSETS_PATH: "{{playbook_dir}}assets/private/roles/"
 
 ssl_certificate_group: root
-ssl_certificate_self_signed: True
+ssl_certificate_options: {}
+ssl_certificate_self_signed: "{{ ssl_certificate_options.self_signed | default(true) }}"
 ssl_certificate_assets_path: "{{PLAYBOOK_PRIVATE_ROLE_ASSETS_PATH}}ssl_certificate"
 ssl_certificate_ca_assets_path: "{{PLAYBOOK_PRIVATE_ROLE_ASSETS_PATH}}ssl_certificate/ca"
-ssl_certificate_key_common_name: ssl_certificate
+ssl_certificate_key_common_name: "{{ ssl_certificate_options.key_common_name | default('ssl_certificate') }}"
 ssl_certificate_key: "{{ssl_certificate_key_common_name}}.key"
 ssl_certificate_csr: "{{ssl_certificate_key_common_name}}.csr"
 ssl_certificate_days: 10000
@@ -17,7 +18,7 @@ ssl_certificate_ca_serial: "{{ssl_certificate_key_common_name}}_ca.serial"
 ssl_certificate_ca_days: 10000
 ssl_certificate_ca_subject: "/CN=snakeoil-ca"
 ssl_certificate_ca_passphrase: changeme
-ssl_certificate_generate_chained: False
+ssl_certificate_generate_chained: "{{ ssl_certificate_options.generate_chained | default(false) }}"
 ssl_certificate_certificate_dir: /etc/ssl/local/certs
 ssl_certificate_key_dir: /etc/ssl/local/keys
 ssl_certificate_subject: "/C=US/O=SomeOrg/OU=SomeOU/L=Somewhere/ST=CA/CN=machine.example.net"
